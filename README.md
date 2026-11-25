@@ -1,4 +1,4 @@
-# fw-console
+# nft-wireguard-console (fw-console)
 
 A GTK4 / libadwaita desktop app that monitors and configures **nftables host firewalls** and a **WireGuard
 mesh** across a handful of Linux machines, over plain ssh. I built it for my own home lab (a workstation, a
