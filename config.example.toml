@@ -1,0 +1,47 @@
+# fw-console configuration. Copy to ~/.config/fw-console/config.toml
+# Hosts are reached over your existing ssh config (key auth, passwordless sudo on the host).
+
+[[host]]
+key = "pi"                      # page name in the UI
+label = "pi (Raspberry Pi)"
+ssh = "pi"                      # alias from ~/.ssh/config
+table = "pi_fw"                 # nftables table name (family inet)
+rules_path = "/etc/pi-fw.nft"   # persistent ruleset
+service = "pi-fw"               # systemd unit that loads rules_path at boot
+log_prefix = "pi_fw drop"       # prefix of the final log rule
+
+[[host]]
+key = "server"
+label = "server"
+ssh = "server"
+table = "srv_fw"
+rules_path = "/etc/srv-fw.nft"
+service = "srv-fw"
+log_prefix = "srv_fw drop"
+
+[mesh]
+lan = "192.168.1.0/24"
+port = 51820
+
+  [[mesh.node]]
+  name = "server"
+  ssh = "server"
+  tunnel_ip = "10.99.0.1"
+  lan_ip = "192.168.1.17"
+
+  [[mesh.node]]
+  name = "pi"
+  ssh = "pi"
+  tunnel_ip = "10.99.0.2"
+  lan_ip = "192.168.1.30"
+
+  [[mesh.node]]
+  name = "workstation"
+  local = true                  # this machine
+  tunnel_ip = "10.99.0.3"
+  lan_ip = "192.168.1.84"
+
+  [[mesh.node]]                 # a roaming device that owns its key: listed on the others, never configured
+  name = "phone"
+  tunnel_ip = "10.99.0.4"
+  pubkey = "REPLACE_WITH_THE_PHONES_PUBLIC_KEY="
